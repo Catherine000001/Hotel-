@@ -1,0 +1,2335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Aurelia Grand | Luxury Hotel & Resort</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================
+   AURELIA GRAND — LUXURY HOTEL STYLESHEET
+   ========================================= */
+
+:root {
+  --gold: #c9a14a;
+  --gold-light: #e6c878;
+  --black: #0e0e0e;
+  --charcoal: #1a1a1a;
+  --beige: #f5f1e8;
+  --beige-dark: #e8e0cf;
+  --white: #ffffff;
+  --text-light: #7a7a7a;
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Poppins', sans-serif;
+
+  --transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.08);
+  --shadow-strong: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--black);
+  background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* =========================================
+   PRELOADER
+   ========================================= */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#preloader.loaded {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-content {
+  text-align: center;
+}
+
+.loader-logo {
+  font-family: var(--font-heading);
+  color: var(--gold);
+  font-size: 2rem;
+  letter-spacing: 6px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.loader-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.loader-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--gold);
+  animation: loadFill 1.2s ease forwards;
+}
+
+@keyframes loadFill {
+  to { width: 100%; }
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 36px;
+  border: none;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  box-shadow: 0 0 25px rgba(201, 161, 74, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.btn-outline:hover {
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+  transform: translateY(-2px);
+}
+
+.btn-outline-dark {
+  background: transparent;
+  color: var(--black);
+  border: 1px solid var(--black);
+}
+
+.btn-outline-dark:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+.btn-room {
+  width: 100%;
+  background: var(--black);
+  color: var(--gold);
+  border: 1px solid var(--black);
+}
+
+.btn-room:hover {
+  background: var(--gold);
+  color: var(--black);
+  border-color: var(--gold);
+  box-shadow: 0 8px 25px rgba(201, 161, 74, 0.4);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-whatsapp {
+  background: #25d366;
+  color: var(--white);
+}
+
+.btn-whatsapp:hover {
+  background: #1ebd5a;
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   NAVIGATION
+   ========================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 24px 0;
+  transition: all var(--transition);
+  background: transparent;
+}
+
+.navbar.scrolled {
+  background: rgba(14, 14, 14, 0.92);
+  backdrop-filter: blur(12px);
+  padding: 14px 0;
+  box-shadow: 0 5px 30px rgba(0, 0, 0, 0.2);
+}
+
+.nav-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--white);
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.nav-logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-link {
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  position: relative;
+  transition: color var(--transition);
+  padding-bottom: 6px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width var(--transition);
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--black) !important;
+  padding: 10px 24px;
+  border-radius: 2px;
+}
+
+.nav-cta::after {
+  display: none;
+}
+
+.nav-cta:hover {
+  background: var(--gold-light);
+  color: var(--black) !important;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.nav-toggle span {
+  width: 26px;
+  height: 2px;
+  background: var(--white);
+  transition: all var(--transition);
+}
+
+/* =========================================
+   HERO
+   ========================================= */
+.hero {
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.55)),
+              url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+  background-attachment: fixed;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.6) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: var(--white);
+  padding: 0 24px;
+  max-width: 900px;
+}
+
+.hero-subtitle {
+  font-size: 0.9rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.8rem, 8vw, 6rem);
+  font-weight: 600;
+  letter-spacing: 6px;
+  margin-bottom: 16px;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+
+.hero-tagline {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  margin-bottom: 40px;
+  font-weight: 400;
+  opacity: 0.95;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  text-align: center;
+  color: var(--white);
+}
+
+.scroll-indicator span {
+  display: block;
+  width: 1px;
+  height: 40px;
+  background: rgba(255,255,255,0.5);
+  margin: 0 auto 8px;
+  animation: scrollMove 2s infinite ease-in-out;
+}
+
+.scroll-indicator p {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+@keyframes scrollMove {
+  0%, 100% { transform: scaleY(1); opacity: 0.5; }
+  50% { transform: scaleY(0.5); opacity: 1; }
+}
+
+/* =========================================
+   SECTION HEADERS / SHARED
+   ========================================= */
+section {
+  padding: 100px 0;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.section-subtitle {
+  display: inline-block;
+  font-size: 0.85rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.section-subtitle.light {
+  color: var(--gold-light);
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.section-title.light {
+  color: var(--white);
+}
+
+.section-desc {
+  color: var(--text-light);
+  font-size: 1rem;
+  font-weight: 300;
+}
+
+.section-desc.light {
+  color: rgba(255,255,255,0.7);
+}
+
+/* =========================================
+   ABOUT
+   ========================================= */
+.about {
+  background: var(--white);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-image {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.about-image img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: 4px;
+  transition: transform 0.6s ease;
+}
+
+.about-image:hover img {
+  transform: scale(1.04);
+}
+
+.about-badge {
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  background: var(--gold);
+  color: var(--black);
+  padding: 30px 36px;
+  text-align: center;
+  border-radius: 4px 0 0 0;
+}
+
+.about-badge span {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.about-badge p {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+.about-text {
+  color: var(--text-light);
+  margin-bottom: 18px;
+  font-weight: 300;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 36px;
+  padding-top: 32px;
+  border-top: 1px solid var(--beige-dark);
+}
+
+.stat h3 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.stat p {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+/* =========================================
+   ROOMS
+   ========================================= */
+.rooms {
+  background: var(--beige);
+}
+
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+.room-card {
+  background: var(--white);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.room-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-strong);
+}
+
+.room-image {
+  position: relative;
+  overflow: hidden;
+  height: 240px;
+}
+
+.room-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.room-card:hover .room-image img {
+  transform: scale(1.1);
+}
+
+.room-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--gold);
+  color: var(--black);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+.room-details {
+  padding: 28px;
+}
+
+.room-details h3 {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+
+.room-price {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.room-price span {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.room-desc {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+
+.room-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.room-features li {
+  font-size: 0.75rem;
+  color: var(--black);
+  background: var(--beige-dark);
+  padding: 6px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   BOOKING
+   ========================================= */
+.booking {
+  position: relative;
+  background: linear-gradient(rgba(10,10,10,0.85), rgba(10,10,10,0.92)),
+              url('https://images.unsplash.com/photo-1582719201676-3c12c47c0f56?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+  background-attachment: fixed;
+  color: var(--white);
+}
+
+.booking-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.2);
+}
+
+.booking-container {
+  position: relative;
+  z-index: 2;
+}
+
+.booking-form-wrapper {
+  max-width: 850px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 48px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-strong);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select {
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: all var(--transition);
+}
+
+.form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(201, 161, 74, 0.15);
+}
+
+.form-group select option {
+  background: var(--charcoal);
+  color: var(--white);
+}
+
+.form-group input.invalid,
+.form-group select.invalid {
+  border-color: #e35d5d;
+}
+
+.error-msg {
+  color: #ff8a8a;
+  font-size: 0.75rem;
+  margin-top: 6px;
+  min-height: 16px;
+  display: block;
+}
+
+.booking-form .btn-primary {
+  margin-top: 10px;
+  padding: 18px 36px;
+}
+
+/* Booking summary */
+.booking-summary {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.booking-summary.hidden {
+  display: none;
+}
+
+.summary-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+
+.summary-header p {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.summary-details {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.9rem;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+.summary-row span:first-child {
+  color: rgba(255,255,255,0.6);
+}
+
+.summary-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.summary-actions .btn-outline-dark {
+  color: var(--white);
+  border-color: rgba(255,255,255,0.4);
+}
+
+.summary-actions .btn-outline-dark:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* =========================================
+   SERVICES
+   ========================================= */
+.services {
+  background: var(--white);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px;
+}
+
+.service-card {
+  text-align: center;
+  padding: 48px 28px;
+  border: 1px solid var(--beige-dark);
+  border-radius: 8px;
+  transition: all var(--transition);
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 40px rgba(201, 161, 74, 0.15);
+}
+
+.service-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--beige);
+  color: var(--gold);
+  transition: all var(--transition);
+}
+
+.service-card:hover .service-icon {
+  background: var(--gold);
+  color: var(--white);
+  transform: scale(1.1) rotate(8deg);
+}
+
+.service-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+.service-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  font-weight: 300;
+}
+
+/* =========================================
+   GALLERY
+   ========================================= */
+.gallery {
+  background: var(--beige);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 240px;
+  gap: 16px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.gallery-item.large {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.15);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.7) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-overlay span {
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   TESTIMONIALS
+   ========================================= */
+.testimonials {
+  background: var(--white);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.testimonial-card {
+  background: var(--beige);
+  padding: 36px;
+  border-radius: 8px;
+  transition: all var(--transition);
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
+}
+
+.stars {
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  letter-spacing: 4px;
+}
+
+.testimonial-text {
+  font-style: italic;
+  color: var(--black);
+  margin-bottom: 24px;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.testimonial-author img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-author h4 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+}
+
+.testimonial-author span {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+/* =========================================
+   CONTACT
+   ========================================= */
+.contact {
+  background: var(--beige);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: stretch;
+}
+
+.contact-items {
+  margin: 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-item {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.contact-icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.contact-item h4 {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  margin-bottom: 4px;
+}
+
+.contact-item p {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.contact-map {
+  min-height: 400px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  filter: grayscale(20%);
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer {
+  background: var(--black);
+  color: rgba(255,255,255,0.7);
+  padding-top: 80px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.4fr;
+  gap: 40px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-brand h3 {
+  font-family: var(--font-heading);
+  color: var(--white);
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+  margin-bottom: 16px;
+}
+
+.footer-brand h3 span {
+  color: var(--gold);
+}
+
+.footer-brand p {
+  font-size: 0.9rem;
+  font-weight: 300;
+  margin-bottom: 24px;
+  max-width: 320px;
+}
+
+.social-links {
+  display: flex;
+  gap: 14px;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  color: var(--white);
+}
+
+.social-links a svg {
+  width: 18px;
+  height: 18px;
+}
+
+.social-links a:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+  transform: translateY(-3px);
+}
+
+.footer-links h4,
+.footer-contact h4 {
+  font-family: var(--font-heading);
+  color: var(--white);
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.footer-links a {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  transition: color var(--transition);
+  font-weight: 300;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+  padding-left: 4px;
+}
+
+.footer-contact p {
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  font-weight: 300;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 24px 0;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   BACK TO TOP
+   ========================================= */
+#backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all var(--transition);
+  z-index: 900;
+  box-shadow: var(--shadow-soft);
+}
+
+#backToTop.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#backToTop:hover {
+  background: var(--gold-light);
+  transform: translateY(-4px);
+}
+
+/* =========================================
+   TOAST
+   ========================================= */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--black);
+  color: var(--white);
+  padding: 16px 32px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  opacity: 0;
+  transition: all var(--transition);
+  z-index: 2000;
+  box-shadow: var(--shadow-strong);
+  border-left: 3px solid var(--gold);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* =========================================
+   SCROLL ANIMATIONS
+   ========================================= */
+.fade-in,
+.fade-in-left,
+.fade-in-right {
+  opacity: 0;
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.fade-in {
+  transform: translateY(40px);
+}
+
+.fade-in-left {
+  transform: translateX(-50px);
+}
+
+.fade-in-right {
+  transform: translateX(50px);
+}
+
+.fade-in.visible,
+.fade-in-left.visible,
+.fade-in-right.visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 992px) {
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .about-image img {
+    height: 380px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gallery-item.large {
+    grid-column: span 2;
+  }
+
+  .contact-map {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  section {
+    padding: 70px 0;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(14, 14, 14, 0.97);
+    backdrop-filter: blur(12px);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+    gap: 18px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+
+  .nav-links.active {
+    max-height: 500px;
+    padding: 24px;
+  }
+
+  .nav-cta {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .nav-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-group {
+    margin-bottom: 4px;
+  }
+
+  .booking-form-wrapper {
+    padding: 28px 20px;
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+
+  .stat h3 {
+    font-size: 1.5rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 180px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .summary-actions {
+    flex-direction: column;
+  }
+
+  .summary-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-title {
+    letter-spacing: 3px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 220px;
+  }
+
+  .gallery-item.large {
+    grid-column: span 1;
+  }
+
+  .about-badge {
+    padding: 18px 22px;
+  }
+
+  .about-badge span {
+    font-size: 1.6rem;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== PRELOADER ===== -->
+<div id="preloader">
+  <div class="loader-content">
+    <span class="loader-logo">AURELIA</span>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- ===== NAVIGATION ===== -->
+<header id="navbar" class="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo">AURELIA <span>GRAND</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#rooms" class="nav-link">Rooms</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#testimonials" class="nav-link">Reviews</a>
+      <a href="#contact" class="nav-link">Contact</a>
+      <a href="#booking" class="nav-link nav-cta">Book Now</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== HERO SECTION ===== -->
+<section id="home" class="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-subtitle fade-in">Welcome to Unparalleled Luxury</p>
+    <h1 class="hero-title fade-in">THE AURELIA GRAND</h1>
+    <p class="hero-tagline fade-in">Where Timeless Elegance Meets Modern Indulgence</p>
+    <div class="hero-buttons fade-in">
+      <a href="#booking" class="btn btn-primary">Book Now</a>
+      <a href="#rooms" class="btn btn-outline">View Rooms</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span></span>
+    <p>Scroll</p>
+  </div>
+</section>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about" class="about">
+  <div class="container about-grid">
+    <div class="about-image fade-in-left">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1200&auto=format&fit=crop" alt="Aurelia Grand Lobby">
+      <div class="about-badge">
+        <span>25+</span>
+        <p>Years of Excellence</p>
+      </div>
+    </div>
+    <div class="about-content fade-in-right">
+      <p class="section-subtitle">Our Story</p>
+      <h2 class="section-title">An Icon of Refined Hospitality</h2>
+      <p class="about-text">
+        Nestled along the coastline, The Aurelia Grand has redefined luxury hospitality for over
+        two decades. Every detail — from hand-carved furnishings to bespoke guest service — is
+        crafted to deliver an experience that lingers long after your stay ends.
+      </p>
+      <p class="about-text">
+        Our award-winning culinary team, world-class spa, and personalized concierge services
+        ensure that every moment of your visit is nothing short of extraordinary. This is more
+        than a hotel — it is a destination unto itself.
+      </p>
+      <div class="about-stats">
+        <div class="stat">
+          <h3>120+</h3>
+          <p>Luxury Rooms & Suites</p>
+        </div>
+        <div class="stat">
+          <h3>98%</h3>
+          <p>Guest Satisfaction</p>
+        </div>
+        <div class="stat">
+          <h3>15</h3>
+          <p>Global Awards</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROOMS SECTION ===== -->
+<section id="rooms" class="rooms">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-subtitle">Accommodations</p>
+      <h2 class="section-title">Rooms & Suites</h2>
+      <p class="section-desc">Each space is thoughtfully designed to provide the perfect balance of comfort, elegance, and modern luxury.</p>
+    </div>
+
+    <div class="rooms-grid">
+      <div class="room-card fade-in">
+        <div class="room-image">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?q=80&w=1200&auto=format&fit=crop" alt="Deluxe Room">
+          <span class="room-tag">Most Popular</span>
+        </div>
+        <div class="room-details">
+          <h3>Deluxe Room</h3>
+          <p class="room-price">$220 <span>/ night</span></p>
+          <p class="room-desc">A spacious retreat featuring a king-size bed, marble bathroom, and panoramic city views with premium amenities.</p>
+          <ul class="room-features">
+            <li>32 sqm</li>
+            <li>King Bed</li>
+            <li>Free Wi-Fi</li>
+            <li>City View</li>
+          </ul>
+          <button class="btn btn-room" data-room="Deluxe Room" data-price="220">Book This Room</button>
+        </div>
+      </div>
+
+      <div class="room-card fade-in">
+        <div class="room-image">
+          <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?q=80&w=1200&auto=format&fit=crop" alt="Executive Suite">
+          <span class="room-tag">Premium</span>
+        </div>
+        <div class="room-details">
+          <h3>Executive Suite</h3>
+          <p class="room-price">$420 <span>/ night</span></p>
+          <p class="room-desc">An expansive suite with a separate living area, private balcony, and exclusive access to our executive lounge.</p>
+          <ul class="room-features">
+            <li>55 sqm</li>
+            <li>King Bed + Lounge</li>
+            <li>Ocean View</li>
+            <li>Lounge Access</li>
+          </ul>
+          <button class="btn btn-room" data-room="Executive Suite" data-price="420">Book This Room</button>
+        </div>
+      </div>
+
+      <div class="room-card fade-in">
+        <div class="room-image">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=1200&auto=format&fit=crop" alt="Presidential Suite">
+          <span class="room-tag">Exclusive</span>
+        </div>
+        <div class="room-details">
+          <h3>Presidential Suite</h3>
+          <p class="room-price">$950 <span>/ night</span></p>
+          <p class="room-desc">The pinnacle of luxury — a private terrace, personal butler service, dining room, and breathtaking panoramic views.</p>
+          <ul class="room-features">
+            <li>120 sqm</li>
+            <li>2 Bedrooms</li>
+            <li>Private Terrace</li>
+            <li>Butler Service</li>
+          </ul>
+          <button class="btn btn-room" data-room="Presidential Suite" data-price="950">Book This Room</button>
+        </div>
+      </div>
+
+      <div class="room-card fade-in">
+        <div class="room-image">
+          <img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?q=80&w=1200&auto=format&fit=crop" alt="Garden Villa">
+          <span class="room-tag">Family Favorite</span>
+        </div>
+        <div class="room-details">
+          <h3>Garden Villa</h3>
+          <p class="room-price">$580 <span>/ night</span></p>
+          <p class="room-desc">A secluded villa surrounded by lush gardens, featuring a private plunge pool and outdoor lounge area.</p>
+          <ul class="room-features">
+            <li>90 sqm</li>
+            <li>Private Pool</li>
+            <li>Garden View</li>
+            <li>Outdoor Lounge</li>
+          </ul>
+          <button class="btn btn-room" data-room="Garden Villa" data-price="580">Book This Room</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOOKING SECTION ===== -->
+<section id="booking" class="booking">
+  <div class="booking-overlay"></div>
+  <div class="container booking-container">
+    <div class="section-header fade-in">
+      <p class="section-subtitle light">Reservations</p>
+      <h2 class="section-title light">Book Your Stay</h2>
+      <p class="section-desc light">Secure your luxury experience in just a few clicks. Fill in your details below and our team will confirm your reservation.</p>
+    </div>
+
+    <div class="booking-form-wrapper fade-in">
+      <form id="bookingForm" class="booking-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="John Doe" required>
+            <span class="error-msg" id="err-fullName"></span>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+254 7XX XXX XXX" required>
+            <span class="error-msg" id="err-phone"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            <span class="error-msg" id="err-email"></span>
+          </div>
+          <div class="form-group">
+            <label for="roomType">Room Type</label>
+            <select id="roomType" name="roomType" required>
+              <option value="">Select a room</option>
+              <option value="Deluxe Room" data-price="220">Deluxe Room - $220/night</option>
+              <option value="Executive Suite" data-price="420">Executive Suite - $420/night</option>
+              <option value="Presidential Suite" data-price="950">Presidential Suite - $950/night</option>
+              <option value="Garden Villa" data-price="580">Garden Villa - $580/night</option>
+            </select>
+            <span class="error-msg" id="err-roomType"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="checkIn">Check-in Date</label>
+            <input type="date" id="checkIn" name="checkIn" required>
+            <span class="error-msg" id="err-checkIn"></span>
+          </div>
+          <div class="form-group">
+            <label for="checkOut">Check-out Date</label>
+            <input type="date" id="checkOut" name="checkOut" required>
+            <span class="error-msg" id="err-checkOut"></span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="guests">Number of Guests</label>
+            <select id="guests" name="guests" required>
+              <option value="">Select guests</option>
+              <option value="1">1 Guest</option>
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="5+">5+ Guests</option>
+            </select>
+            <span class="error-msg" id="err-guests"></span>
+          </div>
+          <div class="form-group">
+            <label for="requests">Special Requests (Optional)</label>
+            <input type="text" id="requests" name="requests" placeholder="Late check-in, honeymoon setup...">
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Confirm Reservation</button>
+      </form>
+
+      <!-- Booking Summary (hidden until submission) -->
+      <div id="bookingSummary" class="booking-summary hidden">
+        <div class="summary-header">
+          <h3>✓ Booking Confirmed</h3>
+          <p>Thank you! Your reservation details are below. Our team will contact you shortly to finalize payment.</p>
+        </div>
+        <div class="summary-details" id="summaryDetails"></div>
+        <div class="summary-actions">
+          <button id="whatsappBtn" class="btn btn-whatsapp">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.94.56 3.74 1.5 5.27L2 22l4.95-1.6a9.83 9.83 0 0 0 5.09 1.4h.01c5.46 0 9.91-4.45 9.91-9.91 0-5.45-4.45-9.89-9.92-9.89zm5.84 14.05c-.25.7-1.45 1.36-2 1.44-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.27-5.05-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4.002.58.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.16.32-.31.5-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.13 1.18 1.05 2.18 1.38 2.49 1.53.31.15.49.13.67-.05.18-.18.78-.9.99-1.2.21-.31.41-.26.69-.16.28.1 1.78.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44z"/></svg>
+            Send via WhatsApp
+          </button>
+          <button id="newBookingBtn" class="btn btn-outline-dark">New Booking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES SECTION ===== -->
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-subtitle">What We Offer</p>
+      <h2 class="section-title">World-Class Amenities</h2>
+      <p class="section-desc">Every facility at The Aurelia Grand is designed to elevate your stay into an unforgettable experience.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 18c2-1 4-1 6 0s4 1 6 0 4-1 6 0M3 12c2-1 4-1 6 0s4 1 6 0 4-1 6 0M12 4v8M9 4h6l-1 4H10z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Luxury Spa</h3>
+        <p>Rejuvenate your body and mind with our signature treatments, hot stone therapy, and tranquil relaxation lounges.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h20M2 16h20M4 12V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M6 16v2M18 16v2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Infinity Pool</h3>
+        <p>Swim beneath the horizon in our rooftop infinity pool, offering uninterrupted views of the coastline.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9V3h4M6 9a4 4 0 0 0 8 0M6 9H4a1 1 0 0 0-1 1v1a3 3 0 0 0 3 3M14 9h2a1 1 0 0 1 1 1v1a3 3 0 0 1-3 3M9 14v6M15 14v6M6 22h12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Fitness Studio</h3>
+        <p>State-of-the-art equipment, personal trainers, and yoga sessions available around the clock.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11l1-7h16l1 7M3 11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2M3 11v7a1 1 0 0 0 1 1h2v-4h12v4h2a1 1 0 0 0 1-1v-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Fine Dining</h3>
+        <p>Indulge in award-winning cuisine crafted by world-renowned chefs using locally sourced ingredients.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a7 7 0 0 0-7 7c0 3 2 5 4 7l3 4 3-4c2-2 4-4 4-7a7 7 0 0 0-7-7zM12 9v.01" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Concierge Service</h3>
+        <p>Our dedicated concierge team is available 24/7 to curate bespoke experiences tailored to you.</p>
+      </div>
+      <div class="service-card fade-in">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7l9-4 9 4-9 4-9-4zm0 5l9 4 9-4M3 17l9 4 9-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Airport Transfer</h3>
+        <p>Travel in comfort with our private chauffeur service, available for arrivals and departures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY SECTION ===== -->
+<section id="gallery" class="gallery">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-subtitle">Visual Journey</p>
+      <h2 class="section-title">Explore Our Property</h2>
+      <p class="section-desc">A glimpse into the elegance, comfort, and beauty that await you at The Aurelia Grand.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in large">
+        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=1200&auto=format&fit=crop" alt="Hotel Exterior">
+        <div class="gallery-overlay"><span>Grand Exterior</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?q=80&w=800&auto=format&fit=crop" alt="Hotel Pool">
+        <div class="gallery-overlay"><span>Infinity Pool</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=800&auto=format&fit=crop" alt="Hotel Room">
+        <div class="gallery-overlay"><span>Suite Interior</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1601565415267-3a0bd60fcc0c?q=80&w=800&auto=format&fit=crop" alt="Restaurant">
+        <div class="gallery-overlay"><span>Fine Dining</span></div>
+      </div>
+      <div class="gallery-item fade-in">
+        <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?q=80&w=800&auto=format&fit=crop" alt="Spa">
+        <div class="gallery-overlay"><span>Spa & Wellness</span></div>
+      </div>
+      <div class="gallery-item fade-in large">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200&auto=format&fit=crop" alt="Hotel Lobby">
+        <div class="gallery-overlay"><span>Grand Lobby</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS SECTION ===== -->
+<section id="testimonials" class="testimonials">
+  <div class="container">
+    <div class="section-header fade-in">
+      <p class="section-subtitle">Guest Experiences</p>
+      <h2 class="section-title">What Our Guests Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"An absolutely flawless stay from start to finish. The attention to detail and the warmth of the staff made us feel like royalty."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=200&auto=format&fit=crop" alt="Guest">
+          <div>
+            <h4>Amara Johnson</h4>
+            <span>New York, USA</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"The Presidential Suite exceeded every expectation. Breathtaking views, impeccable service, and the spa was pure bliss."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" alt="Guest">
+          <div>
+            <h4>David Chen</h4>
+            <span>Singapore</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"From the moment we arrived, every member of staff went above and beyond. We will definitely be returning to The Aurelia Grand."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=200&auto=format&fit=crop" alt="Guest">
+          <div>
+            <h4>Sofia Marquez</h4>
+            <span>Madrid, Spain</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section id="contact" class="contact">
+  <div class="container contact-grid">
+    <div class="contact-info fade-in-left">
+      <p class="section-subtitle">Get In Touch</p>
+      <h2 class="section-title">Contact The Aurelia Grand</h2>
+      <p class="section-desc">Have a question or special request? Reach out to our team — we're here to help around the clock.</p>
+
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4>Location</h4>
+            <p>123 Oceanview Drive, Coastal City, Country</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z" opacity="0"/><path d="M22 6L12 13 2 6M2 6h20v12H2z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <p>reservations@aureliagrand.com</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.3 1.91.54 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.24 1.85.41 2.81.54A2 2 0 0 1 22 16.92z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h4>Phone / WhatsApp</h4>
+            <p>+254 7XX XXX XXX</p>
+          </div>
+        </div>
+      </div>
+
+      <a href="#" id="contactWhatsapp" class="btn btn-whatsapp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.94.56 3.74 1.5 5.27L2 22l4.95-1.6a9.83 9.83 0 0 0 5.09 1.4h.01c5.46 0 9.91-4.45 9.91-9.91 0-5.45-4.45-9.89-9.92-9.89zm5.84 14.05c-.25.7-1.45 1.36-2 1.44-.51.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.9-4.27-5.05-4.47-.15-.2-1.21-1.6-1.21-3.06 0-1.45.76-2.17 1.03-2.46.27-.3.6-.37.8-.37.2 0 .4.002.58.01.18.01.43-.07.67.51.25.6.85 2.07.92 2.22.07.15.12.33.02.53-.1.2-.16.32-.31.5-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.13 1.18 1.05 2.18 1.38 2.49 1.53.31.15.49.13.67-.05.18-.18.78-.9.99-1.2.21-.31.41-.26.69-.16.28.1 1.78.84 2.09.99.31.15.51.23.59.36.07.13.07.74-.18 1.44z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+
+    <div class="contact-map fade-in-right">
+      <iframe
+        title="Hotel Location Map"
+        src="https://www.google.com/maps?q=ocean+view+resort&output=embed"
+        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <h3>AURELIA <span>GRAND</span></h3>
+      <p>An icon of refined hospitality, where every detail is crafted for an unforgettable stay.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.5 9.87v-7H8v-2.9h2.5V9.41c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.9h-2.34v7A10 10 0 0 0 22 12z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 5.92a8.2 8.2 0 0 1-2.36.65 4.07 4.07 0 0 0 1.8-2.27 8.18 8.18 0 0 1-2.6 1 4.1 4.1 0 0 0-7 3.74A11.65 11.65 0 0 1 3.4 4.6a4.1 4.1 0 0 0 1.27 5.47A4.1 4.1 0 0 1 2.8 9.7a4.1 4.1 0 0 0 3.29 4.02 4.1 4.1 0 0 1-1.85.07 4.11 4.11 0 0 0 3.83 2.85A8.23 8.23 0 0 1 2 18.4a11.6 11.6 0 0 0 6.29 1.84c7.55 0 11.68-6.26 11.68-11.68 0-.18 0-.36-.01-.53A8.18 8.18 0 0 0 22 5.92z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#booking">Booking</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="footer-links">
+      <h4>Services</h4>
+      <a href="#services">Luxury Spa</a>
+      <a href="#services">Infinity Pool</a>
+      <a href="#services">Fine Dining</a>
+      <a href="#services">Concierge</a>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Reach Us</h4>
+      <p>123 Oceanview Drive, Coastal City</p>
+      <p>reservations@aureliagrand.com</p>
+      <p>+254 7XX XXX XXX</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> The Aurelia Grand. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="backToTop" aria-label="Back to top">↑</button>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script>
+/* =========================================
+   AURELIA GRAND — MAIN SCRIPT
+   ========================================= */
+
+// ====== CONFIG ======
+// Replace with the hotel's real WhatsApp number in international format (no + or spaces)
+const WHATSAPP_NUMBER = "2547XXXXXXXX";
+
+// ====== PRELOADER ======
+window.addEventListener("load", () => {
+  const preloader = document.getElementById("preloader");
+  setTimeout(() => {
+    preloader.classList.add("loaded");
+  }, 500);
+});
+
+// ====== SET CURRENT YEAR ======
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// ====== NAVBAR SCROLL EFFECT ======
+const navbar = document.getElementById("navbar");
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 60) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
+
+  toggleBackToTop();
+});
+
+// ====== MOBILE NAV TOGGLE ======
+const navToggle = document.getElementById("navToggle");
+const navLinks = document.getElementById("navLinks");
+
+navToggle.addEventListener("click", () => {
+  navToggle.classList.toggle("active");
+  navLinks.classList.toggle("active");
+});
+
+// Close mobile menu when a link is clicked
+document.querySelectorAll(".nav-link").forEach((link) => {
+  link.addEventListener("click", () => {
+    navToggle.classList.remove("active");
+    navLinks.classList.remove("active");
+  });
+});
+
+// ====== SCROLL ANIMATIONS (Intersection Observer) ======
+const animatedElements = document.querySelectorAll(".fade-in, .fade-in-left, .fade-in-right");
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
+
+animatedElements.forEach((el) => observer.observe(el));
+
+// ====== BACK TO TOP BUTTON ======
+const backToTopBtn = document.getElementById("backToTop");
+
+function toggleBackToTop() {
+  if (window.scrollY > 400) {
+    backToTopBtn.classList.add("show");
+  } else {
+    backToTopBtn.classList.remove("show");
+  }
+}
+
+backToTopBtn.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// ====== "BOOK THIS ROOM" BUTTONS — PRE-SELECT ROOM ======
+const roomButtons = document.querySelectorAll(".btn-room");
+const roomTypeSelect = document.getElementById("roomType");
+
+roomButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const roomName = btn.dataset.room;
+
+    // Set the dropdown value to match the chosen room
+    for (let i = 0; i < roomTypeSelect.options.length; i++) {
+      if (roomTypeSelect.options[i].value === roomName) {
+        roomTypeSelect.selectedIndex = i;
+        break;
+      }
+    }
+
+    // Smooth scroll to booking section
+    document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+
+    // Brief highlight effect on the room select field
+    roomTypeSelect.classList.add("invalid"); // reuse style temporarily for highlight
+    roomTypeSelect.style.borderColor = "#c9a14a";
+    setTimeout(() => {
+      roomTypeSelect.classList.remove("invalid");
+    }, 1200);
+  });
+});
+
+// ====== DATE VALIDATION SETUP ======
+const checkInInput = document.getElementById("checkIn");
+const checkOutInput = document.getElementById("checkOut");
+
+// Prevent selecting past dates
+const todayStr = new Date().toISOString().split("T")[0];
+checkInInput.setAttribute("min", todayStr);
+checkOutInput.setAttribute("min", todayStr);
+
+// When check-in changes, update check-out min date
+checkInInput.addEventListener("change", () => {
+  if (checkInInput.value) {
+    const nextDay = new Date(checkInInput.value);
+    nextDay.setDate(nextDay.getDate() + 1);
+    checkOutInput.setAttribute("min", nextDay.toISOString().split("T")[0]);
+  }
+});
+
+// ====== BOOKING FORM HANDLING ======
+const bookingForm = document.getElementById("bookingForm");
+const bookingSummary = document.getElementById("bookingSummary");
+const summaryDetails = document.getElementById("summaryDetails");
+const whatsappBtn = document.getElementById("whatsappBtn");
+const newBookingBtn = document.getElementById("newBookingBtn");
+
+let currentBooking = null;
+
+bookingForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  if (validateBookingForm()) {
+    const booking = collectBookingData();
+    currentBooking = booking;
+
+    saveBookingToLocalStorage(booking);
+    renderBookingSummary(booking);
+
+    bookingForm.classList.add("hidden");
+    bookingSummary.classList.remove("hidden");
+
+    showToast("✓ Reservation confirmed successfully!");
+
+    bookingSummary.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+});
+
+// ====== FORM VALIDATION ======
+function validateBookingForm() {
+  let isValid = true;
+
+  const fields = [
+    { id: "fullName", errId: "err-fullName", message: "Please enter your full name." },
+    { id: "phone", errId: "err-phone", message: "Please enter a valid phone number." },
+    { id: "email", errId: "err-email", message: "Please enter a valid email address." },
+    { id: "roomType", errId: "err-roomType", message: "Please select a room type." },
+    { id: "checkIn", errId: "err-checkIn", message: "Please select a check-in date." },
+    { id: "checkOut", errId: "err-checkOut", message: "Please select a check-out date." },
+    { id: "guests", errId: "err-guests", message: "Please select number of guests." },
+  ];
+
+  // Reset all errors first
+  fields.forEach((field) => {
+    const input = document.getElementById(field.id);
+    const errEl = document.getElementById(field.errId);
+    input.classList.remove("invalid");
+    errEl.textContent = "";
+  });
+
+  // Check empty fields
+  fields.forEach((field) => {
+    const input = document.getElementById(field.id);
+    const errEl = document.getElementById(field.errId);
+
+    if (!input.value || input.value.trim() === "") {
+      input.classList.add("invalid");
+      errEl.textContent = field.message;
+      isValid = false;
+    }
+  });
+
+  // Validate email format
+  const emailInput = document.getElementById("email");
+  const emailVal = emailInput.value.trim();
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (emailVal && !emailPattern.test(emailVal)) {
+    emailInput.classList.add("invalid");
+    document.getElementById("err-email").textContent = "Enter a valid email address (e.g. name@example.com).";
+    isValid = false;
+  }
+
+  // Validate phone format (allow digits, +, spaces, dashes; min 7 digits)
+  const phoneInput = document.getElementById("phone");
+  const phoneVal = phoneInput.value.trim();
+  const digitsOnly = phoneVal.replace(/[^0-9]/g, "");
+  if (phoneVal && digitsOnly.length < 7) {
+    phoneInput.classList.add("invalid");
+    document.getElementById("err-phone").textContent = "Enter a valid phone number.";
+    isValid = false;
+  }
+
+  // Validate date logic: check-out must be after check-in
+  const checkInVal = checkInInput.value;
+  const checkOutVal = checkOutInput.value;
+
+  if (checkInVal && checkOutVal) {
+    const checkInDate = new Date(checkInVal);
+    const checkOutDate = new Date(checkOutVal);
+
+    if (checkOutDate <= checkInDate) {
+      checkOutInput.classList.add("invalid");
+      document.getElementById("err-checkOut").textContent = "Check-out date must be after check-in date.";
+      isValid = false;
+    }
+  }
+
+  // If invalid, scroll to first invalid field
+  if (!isValid) {
+    const firstInvalid = bookingForm.querySelector(".invalid");
+    if (firstInvalid) {
+      firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+      firstInvalid.focus();
+    }
+    showToast("Please fix the highlighted fields.");
+  }
+
+  return isValid;
+}
+
+// ====== COLLECT BOOKING DATA ======
+function collectBookingData() {
+  const fullName = document.getElementById("fullName").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const roomTypeEl = document.getElementById("roomType");
+  const roomType = roomTypeEl.value;
+  const roomPrice = roomTypeEl.options[roomTypeEl.selectedIndex].dataset.price || "0";
+  const checkIn = checkInInput.value;
+  const checkOut = checkOutInput.value;
+  const guests = document.getElementById("guests").value;
+  const requests = document.getElementById("requests").value.trim();
+
+  // Calculate number of nights and total cost
+  const nights = calculateNights(checkIn, checkOut);
+  const totalCost = nights * parseInt(roomPrice, 10);
+
+  return {
+    id: "BK-" + Date.now(),
+    fullName,
+    phone,
+    email,
+    roomType,
+    roomPrice: parseInt(roomPrice, 10),
+    checkIn,
+    checkOut,
+    nights,
+    guests,
+    requests: requests || "None",
+    totalCost,
+    createdAt: new Date().toISOString(),
+  };
+}
+
+function calculateNights(checkIn, checkOut) {
+  const start = new Date(checkIn);
+  const end = new Date(checkOut);
+  const diffTime = end - start;
+  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  return diffDays > 0 ? diffDays : 1;
+}
+
+// ====== SAVE TO LOCAL STORAGE ======
+function saveBookingToLocalStorage(booking) {
+  const bookings = JSON.parse(localStorage.getItem("aureliaBookings")) || [];
+  bookings.push(booking);
+  localStorage.setItem("aureliaBookings", JSON.stringify(bookings));
+}
+
+// ====== RENDER BOOKING SUMMARY ======
+function renderBookingSummary(booking) {
+  const formattedCheckIn = formatDate(booking.checkIn);
+  const formattedCheckOut = formatDate(booking.checkOut);
+
+  summaryDetails.innerHTML = `
+    <div class="summary-row"><span>Booking ID</span><span>${booking.id}</span></div>
+    <div class="summary-row"><span>Full Name</span><span>${escapeHTML(booking.fullName)}</span></div>
+    <div class="summary-row"><span>Phone</span><span>${escapeHTML(booking.phone)}</span></div>
+    <div class="summary-row"><span>Email</span><span>${escapeHTML(booking.email)}</span></div>
+    <div class="summary-row"><span>Room Type</span><span>${escapeHTML(booking.roomType)}</span></div>
+    <div class="summary-row"><span>Check-in</span><span>${formattedCheckIn}</span></div>
+    <div class="summary-row"><span>Check-out</span><span>${formattedCheckOut}</span></div>
+    <div class="summary-row"><span>Nights</span><span>${booking.nights}</span></div>
+    <div class="summary-row"><span>Guests</span><span>${escapeHTML(booking.guests)}</span></div>
+    <div class="summary-row"><span>Special Requests</span><span>${escapeHTML(booking.requests)}</span></div>
+    <div class="summary-row"><span>Estimated Total</span><span>$${booking.totalCost.toLocaleString()}</span></div>
+  `;
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return "";
+  const date = new Date(dateStr);
+  return date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+}
+
+function escapeHTML(str) {
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// ====== WHATSAPP INTEGRATION ======
+whatsappBtn.addEventListener("click", () => {
+  if (!currentBooking) return;
+
+  const b = currentBooking;
+  const message =
+    `*NEW RESERVATION — THE AURELIA GRAND*\n\n` +
+    `*Booking ID:* ${b.id}\n` +
+    `*Name:* ${b.fullName}\n` +
+    `*Phone:* ${b.phone}\n` +
+    `*Email:* ${b.email}\n` +
+    `*Room Type:* ${b.roomType}\n` +
+    `*Check-in:* ${formatDate(b.checkIn)}\n` +
+    `*Check-out:* ${formatDate(b.checkOut)}\n` +
+    `*Nights:* ${b.nights}\n` +
+    `*Guests:* ${b.guests}\n` +
+    `*Special Requests:* ${b.requests}\n` +
+    `*Estimated Total:* $${b.totalCost.toLocaleString()}\n\n` +
+    `Please confirm availability for this reservation. Thank you!`;
+
+  const encodedMessage = encodeURIComponent(message);
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+  window.open(url, "_blank");
+});
+
+// ====== NEW BOOKING BUTTON ======
+newBookingBtn.addEventListener("click", () => {
+  bookingForm.reset();
+  bookingForm.classList.remove("hidden");
+  bookingSummary.classList.add("hidden");
+  currentBooking = null;
+
+  // Clear any leftover validation states
+  document.querySelectorAll(".invalid").forEach((el) => el.classList.remove("invalid"));
+  document.querySelectorAll(".error-msg").forEach((el) => (el.textContent = ""));
+
+  document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+});
+
+// ====== CONTACT WHATSAPP BUTTON ======
+const contactWhatsapp = document.getElementById("contactWhatsapp");
+contactWhatsapp.addEventListener("click", (e) => {
+  e.preventDefault();
+  const message = encodeURIComponent("Hello, I'd like to inquire about a reservation at The Aurelia Grand.");
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+});
+
+// ====== TOAST NOTIFICATION ======
+let toastTimeout;
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3500);
+}
+
+// ====== SMOOTH SCROLL FOR ALL ANCHOR LINKS ======
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener("click", function (e) {
+    const targetId = this.getAttribute("href");
+    if (targetId.length > 1) {
+      const target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  });
+});
+
+</script>
+</body>
+</html>
